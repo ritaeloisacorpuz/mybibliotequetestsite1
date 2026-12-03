@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bratinela Custom Tools</title>
+  
+  <!-- Structural Rule 1: Link external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ============================================================
+       STRUCTURAL & LAYOUT CSS ("Bones" of the About Us Page)
+       ============================================================ */
+
+    /* Default Alignments */
+    p {
+      text-align: justify;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      text-align: center;
+    }
+    img {
+      object-position: center;
+      object-fit: cover;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Container Spacing & Layout */
+    .about-main-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .about-section-block {
+      padding: 50px 30px;
+      margin-bottom: 40px;
+      border-radius: 12px;
+    }
+
+    .header-group {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header-group h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .header-group h2 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .header-group p {
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .short-accent-line {
+      width: 50px;
+      height: 3px;
+      margin: 15px auto 0 auto;
+    }
+
+    /* --- SECTION 1: ABOUT US HERO (SPLIT VIEW) --- */
+    .about-split-grid {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about-split-img {
+      flex: 1;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .about-split-text {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .about-split-text h3 {
+      font-size: 1.4rem;
+      text-align: left;
+    }
+
+    .about-split-text p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* --- SECTION 2: THE FOOD BRANDS (3 COLUMNS) --- */
+    .food-brands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .brand-card {
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* FIXED LOGO CONTAINER */
+    .brand-photo-wrap {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background-color: #ffffff;
+      box-sizing: border-box;
+    }
+
+    /* FIXED LOGO FITTING */
+    .brand-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .brand-card-body {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-card-body h3 {
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    .brand-category {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .brand-description {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* --- SECTION 3: CONTACT FLATLAY CARD --- */
+    .contact-flatlay-section {
+      padding: 60px 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .contact-card-white {
+      padding: 30px 40px;
+      border-radius: 10px;
+      display: flex;
+      gap: 40px;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .contact-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .contact-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-value {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    /* Page-Specific Layout Responsiveness Breaks */
+    @media screen and (max-width: 850px) {
+      .about-split-grid {
+        flex-direction: column;
+      }
+      .food-brands-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .contact-card-white {
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Structural Rule 2: Header Placeholder -->
+  <div id="header-placeholder"></div>
+
+  <main class="about-main-container">
+
+    <!-- Section 1: About Us Hero (Split View) -->
+    <section class="about-section-block hero-about-card">
+      <div class="header-group">
+        <h1>Bratinela Custom Assessment Tools</h1>
+        <div class="short-accent-line"></div>
+      </div>
+      <div class="about-split-grid">
+        <div class="about-split-img">
+          <img src="images/bratinela-book.jpeg" alt="healthy-spaghetti">
+        </div>
+        <div class="about-split-text">
+          <h3>Custom Assessment: Comprehension</h3>
+          <p>
+            Comprehension is the mental process of constructing meaning from words, symbols, experiences or situations by linking new information to what you already know. Rather than simply receiving raw data, comprehension turns isolated pieces into a coherent mental model.
+  </p>
+          <p> Reading is one of the fastest cognitive exercises that develops comprehension. However, active processes after reading a material fast tracks improvement in comprehension. Although the mere act of reading develops this skill, myBiblioteque's Learning Guide that comes inclusive with your eBook purchase enhances the quality and speed of comprehension in your child's cognitive development.</p>
+        <p>
+           In addition to this, however, Bratinela's proprietary diagnostic tools can also provide you with an accurate assessment of your child's comprehension skills.  </p>
+          <p> The purchase of Bratinela eBooks comes inclusive of the comprehensive Learning Guide and exercises that hone the myBiblioteque skills in your kid. The comprehensive guide that comes inclusive of your purchase is enough to hone your kids' language and logic skills but this is a standard material.  If you are interested in taking extra initiative in helping your child get ahead in life, you have the option to avail of the optional custom assessment for an additional fee of P1,000  </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The Food Brands -->
+    <section class="about-section-block food-brands-section">
+      <div class="header-group">
+        <h2>Other myBiblioteque Skills</h2>
+        <p> We gauge your kids' language and cognitive skills and provide a learning plan to advance them quickly</p>
+        <div class="short-accent-line"></div>
+      </div>
+      <div class="food-brands-grid">
+        <!-- Brand 1 -->
+        <div class="brand-card">
+          <div class="brand-photo-wrap">
+            <img src="images/bratinela-bulb.jpeg" alt="carboload-logo">
+          </div>
+          <div class="brand-card-body">
+            <h3>Logic </h3>
+            <p class="brand-category">A myBiblioteque Custom Assessment</p>
+            <p class="brand-description">
+              Logic is the architecture of sound reasoning. Where grammar arranges words into well-formed sentences, articulation gives voice and clarity to those words, and comprehension uncovers what they mean, logic tests whether the ideas themselves actually connect. 
+</p>
+          </div>
+        </div>
+
+        <!-- Brand 2 -->
+        <div class="brand-card">
+          <div class="brand-photo-wrap">
+            <img src="images/bratinela-microphone.jpeg" alt="brainfood-logo">
+          </div>
+          <div class="brand-card-body">
+            <h3>Articulation Skills</h3>
+            <p class="brand-category">A myBiblioteque Custom Assessment</p>
+            <p class="brand-description">
+              Articulation is Formulation and expression of ideas so another person can grasp them accurately. Articulation shapes inner thought or linked concepts into clear, intelligible expression on the sending or connecting end.
+ </p>
+          </div>
+        </div>
+
+        <!-- Brand 3 -->
+        <div class="brand-card">
+          <div class="brand-photo-wrap">
+            <img src="images/bratinela-board.jpeg" alt="nutrikitchen-logo">
+          </div>
+          <div class="brand-card-body">
+            <h3>Grammar Skills</h3>
+            <p class="brand-category">A myBiblioteque Custom Assessment </p>
+            <p class="brand-description">
+              Grammar skills are the practical ability to arrange words, modify forms and link clauses according to a language's structural patterns so meaning stays accurate and unambiguous. Grammar skills supply the structural aspect —tense, agreement, word order, and clause links—that keeps ideas coherent.
+ </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Contact Flatlay Card -->
+    <section class="contact-flatlay-section" style="background-image: url('images/bg-flatlay-desk.jpg');">
+      <div class="contact-card-white">
+        <div class="contact-col">
+          <span class="contact-label">Call</span>
+          <span class="contact-value">0956-400-1626</span>
+        </div>
+        <div class="contact-col">
+          <span class="contact-label">Email</span>
+          <a href="mailto:admin@mybiblioteque.com" class="contact-value">admin@mybiblioteque.com</a>
+        </div>
+        <div class="contact-col">
+          <span class="contact-label">Message Us</span>
+          <a href="about.html" class="contact-value">Inquire Here</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Structural Rule 3: Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Structural Rule 4: Loader Script -->
+  <script src="include.js"></script>
+</body>
+</html>
