@@ -789,21 +789,26 @@ main img {
     gap: 12px !important;
   }
 }
-/* Fix squarish/cropped ebook covers on all eShelf pages on mobile */
+/* Fix eShelf cover sizing on mobile without stretching or extra whitespace */
 @media (max-width: 640px) {
   .eshelf-cover-wrap {
-    width: 100% !important;
-    max-width: 280px !important;
+    width: auto !important;
+    max-width: 100% !important;
     height: auto !important;
-    aspect-ratio: 2 / 3 !important;   /* Forces a proper portrait ebook shape */
-    margin: 0 auto !important;
+    aspect-ratio: auto !important;   /* Removes the forced 2/3 tall box */
+    margin: 0 auto 16px auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
     overflow: hidden !important;
   }
 
   .eshelf-cover-wrap img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;   /* Shows the entire cover without cutting anything off */
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;      /* Prevents covers from getting too wide */
+    max-height: 320px !important;    /* Prevents tall covers from taking over the screen */
+    object-fit: contain !important;
     display: block !important;
   }
 }
