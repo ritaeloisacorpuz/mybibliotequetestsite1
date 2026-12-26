@@ -796,7 +796,7 @@ main img {
     max-width: 100% !important;
     height: auto !important;
     aspect-ratio: auto !important;   /* Removes the forced 2/3 tall box */
-    margin: 0 auto 16px auto !important;
+    margin: 24px auto 16px auto !important; /* Adds 24px black space at the top */
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
