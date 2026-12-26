@@ -769,3 +769,23 @@ main img {
   justify-content: center;
   text-align: center;
 }
+/* Fix crowded Bratinela submenu links on mobile & tablet */
+@media (max-width: 768px) {
+  .eshelf-category-links {
+    grid-template-columns: repeat(2, 1fr) !important; /* 2 clean columns on phones */
+    gap: 16px 12px !important;
+    padding: 18px 16px !important;
+  }
+
+  .eshelf-category-links a {
+    line-height: 1.35;
+    padding: 4px 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .eshelf-category-links {
+    grid-template-columns: 1fr !important; /* 1 column on very narrow phones */
+    gap: 12px !important;
+  }
+}
