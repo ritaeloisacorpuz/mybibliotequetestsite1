@@ -371,22 +371,20 @@ footer.site-footer hr.footer-divider {
     flex-wrap: wrap !important;
     gap: 14px 20px !important;
   }
-
-  .site-logo-container {
+.site-logo-container {
     position: relative !important;
     left: auto !important;
     top: auto !important;
     display: flex !important;
-    justify-content: flex-end !important;
-    width: 100% !important;
-    margin: 0 0 15px 0 !important;
+    justify-content: flex-start !important; /* changed from flex-end */
+    width: auto !important;                 /* changed from 100% */
+    margin: 0 !important;                   /* changed from 0 0 15px 0 */
   }
 
   .site-logo {
-    width: 95px !important;
-    height: 95px !important;
+    width: 85px !important;                 /* changed from 95px */
+    height: 85px !important;                /* changed from 95px */
   }
-
   .brand-title {
     text-align: center !important;
     margin-top: 10px !important;
