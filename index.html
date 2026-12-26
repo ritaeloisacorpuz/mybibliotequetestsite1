@@ -396,6 +396,25 @@ aspect-ratio: 3 / 4;
         height: auto;
         object-fit: contain;
       }
+      .hero-top-row {
+        align-items: center;
+        padding: 0;
+      }
+
+      .site-logo-container {
+        position: static;   /* Removes absolute positioning on mobile */
+        left: auto;
+      }
+
+      .site-logo {
+        width: 85px;        /* Slightly smaller for a balanced mobile header */
+        height: 85px;
+      }
+
+      .sub-nav-link {
+        padding-top: 0;
+        white-space: nowrap; /* Forces "About Us" to stay on a single line */
+      }
     }
   </style>
 </head>
