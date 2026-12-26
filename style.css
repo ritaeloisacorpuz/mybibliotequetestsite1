@@ -789,13 +789,14 @@ main img {
     gap: 12px !important;
   }
 }
-/* Align eShelf covers neatly with text margins on mobile */
+/* Fix eShelf cover sizing on mobile without stretching or extra whitespace */
 @media (max-width: 640px) {
   .eshelf-cover-wrap {
-    width: 100% !important;           /* Stretches container to match text margins */
+    width: auto !important;
     max-width: 100% !important;
     height: auto !important;
-    margin: 0 0 16px 0 !important;    /* Clean spacing above the title */
+    aspect-ratio: auto !important;   /* Removes the forced 2/3 tall box */
+    margin: 0 auto 16px auto !important;
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
@@ -803,10 +804,11 @@ main img {
   }
 
   .eshelf-cover-wrap img {
-    width: 100% !important;           /* Matches left & right edges of text */
+    width: auto !important;
     height: auto !important;
-    max-height: 360px !important;     /* Keeps tall covers from dominating the screen */
-    object-fit: contain !important;   /* Shows full artwork without cropping */
+    max-width: 100% !important;      /* Prevents covers from getting too wide */
+    max-height: 320px !important;    /* Prevents tall covers from taking over the screen */
+    object-fit: contain !important;
     display: block !important;
   }
 }
