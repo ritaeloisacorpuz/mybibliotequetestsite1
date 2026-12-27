@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Life Architecture &amp; Milestone Timetable — Backward-Chaining Life Planner</title>
+  <link rel="stylesheet" href="style.css">
   <style>
     :root {
       --bg: #f3f5f8;
@@ -42,7 +43,7 @@
       flex-direction: column;
     }
 
-    header {
+    .tool-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 16px 24px;
@@ -551,7 +552,11 @@
 </head>
 <body>
 
-  <header>
+  <!-- 1. SHARED SITE HEADER -->
+  <div id="header-placeholder"></div>
+
+  <!-- TOOL SUB-HEADER -->
+  <div class="tool-header">
     <div class="header-inner">
       <div class="brand">
         <span class="brand-icon">&#9203;</span>
@@ -559,7 +564,7 @@
       </div>
       <span class="badge">Backward-Chaining Goal Calculator</span>
     </div>
-  </header>
+  </div>
 
   <main>
     <section id="welcome-screen" class="card">
@@ -721,6 +726,12 @@
       </div>
     </section>
   </main>
+
+  <!-- 2. SHARED SITE FOOTER -->
+  <div id="footer-placeholder"></div>
+
+  <!-- 3. COMPONENT LOADER SCRIPT -->
+  <script src="include.js"></script>
 
   <script>
     let lastPlainText = "";
@@ -1148,3 +1159,4 @@
   </script>
 </body>
 </html>
+```[cite: 16]
