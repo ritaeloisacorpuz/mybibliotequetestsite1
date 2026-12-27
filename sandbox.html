@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eZine - myBiblioteque</title>
+  <!-- Link external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* PAGE-SPECIFIC EZINE STYLES */
+    
+    /* Global Page Base */
+    .ezine-page-body {
+      background-color: #f7f5f0;
+      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .ezine-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    /* SECTION 1: Logo & Heading Header */
+    .ezine-sec1 {
+      padding: 50px 20px 20px;
+      background-color: #f7f5f0;
+    }
+    .ezine-sec1-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .ezine-sec1-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 10px;
+      gap: 20px;
+    }
+    .ezine-logo-container {
+      display: flex;
+      align-items: flex-end;
+    }
+    .ezine-logo-container img {
+      max-height: 12rem; /* Matches height of Spotlight heading */
+      width: auto;
+      display: block;
+    }
+    .ezine-sec1-title-block {
+      text-align: right;
+    }
+    .ezine-sec1 h2 {
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      line-height: 1.1;
+      color: #111;
+      margin: 0;
+    }
+    .ezine-sec1 p.subtext {
+      font-size: 1rem;
+      color: #666;
+      max-width: 380px;
+      margin-top: 8px;
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    /* SECTION 3: See the World Like a Local (LIGHT BACKGROUND & IMAGE CARDS) */
+    .ezine-sec3-light {
+      background-color: #f7f5f0;
+      color: #222222;
+      padding: 60px 20px;
+    }
+    .ezine-sec3-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .ezine-sec3-header h2 {
+      font-family: Georgia, serif;
+      font-size: 2.7rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+      color: #111;
+    }
+    .ezine-sec3-header p {
+      font-size: 1rem;
+      color: #666;
+    }
+    .local-guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .guide-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      display: block;
+    }
+    /* Bold Title Button under image */
+    .guide-btn-title {
+      display: inline-block;
+      font-size: 1.10rem;
+      font-weight: 700;
+      color: #111;
+      text-decoration: none;
+      margin-bottom: 4px;
+      transition: color 0.2s ease, text-decoration 0.2s ease;
+      cursor: pointer;
+    }
+    .guide-btn-title:hover {
+      text-decoration: underline;
+      color: #000;
+    }
+    .guides-count {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+    }
+    .guide-desc {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* SECTION 4: Featured Articles Grid (Dark Theme preserved) */
+    .ezine-dark-block {
+      background-color: #121212 !important;
+      color: #ffffff !important;
+      padding: 60px 20px;
+    }
+    .ezine-dark-block h2, 
+    .ezine-dark-block h3, 
+    .ezine-dark-block a {
+      color: #ffffff !important;
+    }
+    .ezine-dark-block p, 
+    .ezine-dark-block .subtext {
+      color: #bbbbbb !important;
+    }
+    .ezine-sec4-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .ezine-sec4-header h2 {
+      font-family: Georgia, serif;
+      font-size: 2.7rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+    .ezine-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .article-card-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .article-title {
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+    .article-snippet {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .read-more-btn {
+      font-size: 1rem;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    /* SECTION 5: Additional Articles & Bottom CTA */
+    .ezine-sec5 {
+      padding: 60px 20px;
+      background-color: #f7f5f0;
+      text-align: center;
+    }
+    .ezine-sec5 .article-snippet {
+      color: #555;
+    }
+    .ezine-sec5 .article-title {
+      color: #111;
+      text-align: left;
+    }
+    .ezine-sec5 .article-snippet {
+      text-align: left;
+    }
+    .ezine-sec5 .read-more-btn {
+      color: #111;
+      display: block;
+      text-align: left;
+    }
+    .read-all-btn-container {
+      margin-top: 50px;
+    }
+    .read-all-btn {
+      display: inline-block;
+      padding: 10px 25px;
+      border: 1px solid #888;
+      border-radius: 20px;
+      font-size: 1rem;
+      color: #333;
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+    .read-all-btn:hover {
+      background: #333;
+      color: #fff;
+    }
+
+    /* RESPONSIVE STYLES FOR MOBILE AND TABLETS */
+    @media (max-width: 992px) {
+      .local-guides-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .ezine-sec1-top-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .ezine-sec1-title-block, .ezine-sec1 p.subtext {
+        text-align: center;
+      }
+      .local-guides-grid,
+      .ezine-articles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="ezine-page-body">
+
+  <!-- 1. HEADER PLACEHOLDER -->
+  <div id="header-placeholder"></div>
+
+  <!-- MAIN EZINE CONTENT -->
+  <main>
+    
+    <!-- SECTION 1: Logo & Heading Header -->
+    <section class="ezine-sec1">
+      <div class="ezine-sec1-wrapper">
+        <div class="ezine-sec1-top-row">
+          <!-- Logo Container -->
+          <div class="ezine-logo-container">
+            <a href="quiz-course.html">
+              <img src="logo_biblioteque_black.jpg" alt="myBiblioteque Logo">
+            </a>
+          </div>
+          <!-- Right Heading Block -->
+          <div class="ezine-sec1-title-block">
+            <h2>eMagazine<br>eVideos & Netclips</h2>
+            <p class="subtext">Premium Content that Changes Lives</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: See the World Like a Local (WHITE BACKGROUND & IMAGE CARDS WITH BUTTONS) -->
+    <section class="ezine-sec3-light">
+      <div class="ezine-container">
+        <div class="ezine-sec3-header">
+          <h2> FREE Tools and Quizzes for your Lifeplan</h2>
+          <p class="subtext">myBiblioteque developed these tools to help mothers and their children plan for the best life for their authentic selves.</p>
+        </div>
+
+        <div class="local-guides-grid">
+          <!-- Card 1 -->
+          <div>
+            <img src="images/ezine-timetable-b.jpeg" alt="Crete, Greece" class="guide-card-img">
+            <div><a href="tool-timetable.html" class="guide-btn-title">The LifePlanner Tool</a></div>
+            <div class="guides-count">Begin with the End in Mind</div>
+            <p class="guide-desc">This tool will help you create a timetable to achieve the life you want, step by step in a specific timeframe. A dream is only a wish, but it becomes a goal once you have a timetable with milestones.</p>
+            <a href="tool-timetable.html" class="guide-desc" style="color: #0b57d0; text-decoration: underline; display: inline-block; margin-top: 8px; font-weight: 600;">Try our Free Tool, Click Here</a> 
+          </div>
+
+          <!-- Card 2 -->
+          <div>
+            <img src="images/ezine-biological-clock-b.jpeg" alt="Barcelona, Spain" class="guide-card-img">
+            <div><a href="tool-biologicalclock.html" class="guide-btn-title">Biological Clock Schedule Maker</a></div>
+            <div class="guides-count">Work with nature, not against it.</div>
+            <p class="guide-desc">This tool creates your schedule according to your unique body clock. Your circadian rhythm as a Night Owl or morning person will be the basis of this custom scheduler. Get your customized schedule here.</p>
+             <a href="tool-biologicalclock.html" class="guide-desc" style="color: #0b57d0; text-decoration: underline; display: inline-block; margin-top: 8px; font-weight: 600;">Try our Free Tool, Click Here</a> 
+          </div>
+
+          <!-- Card 3 -->
+          <div>
+            <img src="images/ezine-career-b.jpeg" alt="Machu Picchu, Peru" class="guide-card-img">
+            <div><a href="tool-career.html" class="guide-btn-title">Career Path Planner Tool</a></div>
+            <div class="guides-count">Failing to plan is planning to fail.</div>
+            <p class="guide-desc">Success does not just happen, it is planned for. Nothing in life is sure, except the fact that leaving your dreams and goals to chance will lead to failure. Don't let that happen. Carve a career path with our Sandbox Tool.</p>
+           <a href="tool-career.html" class="guide-desc" style="color: #0b57d0; text-decoration: underline; display: inline-block; margin-top: 8px; font-weight: 600;">Try our Free Tool, Click Here</a> 
+          </div>
+
+          <!-- Card 4 -->
+          <div>
+            <img src="images/ezine-personality-b.jpeg" alt="Doha, Qatar" class="guide-card-img">
+            <div><a href="quiz-personality.html" class="guide-btn-title">The Personality Test</a></div>
+            <div class="guides-count">The First Step to Achieving-Know Thyself</div>
+            <p class="guide-desc">Being a copycat doesn't work because each person is unique. Embracing your uniqueness is the first step before you pursue any goal. Based on the enneagram model, this test is the first step in your journey. </p>
+          <a href="quiz-personality.html" class="guide-desc" style="color: #0b57d0; text-decoration: underline; display: inline-block; margin-top: 8px; font-weight: 600;">Try our Free Tool, Click Here</a> 
+          </div>
+
+          <!-- Card 5 -->
+          <div>
+            <img src="images/ezine-degree-b.jpeg" alt="Rhodes, Greece" class="guide-card-img">
+            <div><a href="quiz-degree.html" class="guide-btn-title">Degree Matcher</a></div>
+            <div class="guides-count">Finding the One</div>
+            <p class="guide-desc">A college education is not a guarantee, but it does make things easier and faster in getting your foot in the door. Use every leverage you have, but make sure it is the right one, too. This Sandbox Tool can guide you.</p>
+          <a href="quiz-degree.html" class="guide-desc" style="color: #0b57d0; text-decoration: underline; display: inline-block; margin-top: 8px; font-weight: 600;">Try our Free Tool, Click Here</a> 
+          </div>
+
+          <!-- Card 6 -->
+          <div>
+            <img src="images/ezine-lifestyle-b.jpeg" alt="New York, USA" class="guide-card-img">
+            <div><a href="quiz-lifestyle.html" class="guide-btn-title">Lifestyle Identifier Tool </a></div>
+            <div class="guides-count">Live a life that fits your Authentic Self</div>
+            <p class="guide-desc">Determine the lifestyle that will make you happiest and most productive by matching it to your personality, strengths and temperament. Yuppy in Finance or freelance artist in the garden? Learn it here. </p>
+          <a href="quiz-lifestyle.html" class="guide-desc" style="color: #0b57d0; text-decoration: underline; display: inline-block; margin-top: 8px; font-weight: 600;">Try our Free Tool, Click Here</a> 
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Featured Articles Grid (Dark Theme) -->
+    <section class="ezine-dark-block" style="border-top: 1px solid #222;">
+      <div class="ezine-container">
+        <div class="ezine-sec4-header">
+          <h2>FREE Relationship Barometers</h2>
+          <p class="subtext">Get clear about the roles people play in your life.</p>
+        </div>
+
+        <div class="ezine-articles-grid">
+          <!-- Article 1 -->
+          <div>
+            <img src="images/ezine-lovers.jpg" alt="Understand your customers" class="article-card-img">
+            <h3 class="article-title">The Man Meter</h3>
+            <p class="article-snippet">Does your guy see you as GF material or just a cute crush? How serious is he about you? </p>
+            <a href="quiz-romance.html" class="read-more-btn">Click here to use the Tool &rsaquo;</a>
+          </div>
+
+          <!-- Article 2 -->
+          <div>
+            <img src="images/ezine-friendship.jpeg" alt="Understand your customers" class="article-card-img">
+            <h3 class="article-title">Friendship Test</h3>
+            <p class="article-snippet">Learn just how strong your friendship is before you exchange your friendship bracelets.</p>
+            <a href="quiz-friendship.html" class="read-more-btn">Click here to use the Tool &rsaquo;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Additional Articles & Bottom CTA -->
+    <section class="ezine-sec5">
+      <div class="ezine-container">
+        <div class="ezine-articles-grid">
+          <!-- Article 3 -->
+          <div>
+            <img src="images/ezine-parentingteen.jpeg" alt="Understand your customers" class="article-card-img">
+            <h3 class="article-title">Parenting Style Detector-Teen Edition</h3>
+            <p class="article-snippet">Big enough to move around like adults but too young to have sound judgment, their teen years are the trickiest of all.</p>
+            <a href="quiz-parentingteens.html" class="read-more-btn">Click here to use the Tool &rsaquo;</a>
+          </div>
+
+          <!-- Article 4 -->
+          <div>
+            <img src="images/ezine-youngadult-b.jpeg" alt="Understand your customers" class="article-card-img">
+            <h3 class="article-title">Parenting Style Detector-Young Adult Edition</h3>
+            <p class="article-snippet">Young adults need parenting too! Even more so as they are transitioning to adulthood.</p>
+            <a href="quiz-parentingyoungadults.html" class="read-more-btn">Click here to use the Tool &rsaquo;</a>
+          </div>
+        </div>
+
+        <div class="read-all-btn-container">
+          <a href="about.html" class="read-all-btn">Send us a message to let us know what you think.</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 2. FOOTER PLACEHOLDER -->
+  <div id="footer-placeholder"></div>
+
+  <!-- 3. COMPONENT LOADER SCRIPT -->
+  <script src="include.js"></script>
+
+</body>
+</html>
