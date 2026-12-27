@@ -812,36 +812,3 @@ main img {
     display: block !important;
   }
 }
-@media (max-width: 768px) {
-  /* 1. Stop any long word or email from overflowing the screen */
-  html, body {
-    overflow-x: hidden;
-    max-width: 100%;
-  }
-
-  p, a, div, span, h1, h2, h3 {
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-    word-break: break-word;
-  }
-
-  /* 2. Shrink large headings so words like "Entrepreneurship" fit */
-  h1 {
-    font-size: 2rem !important;
-    line-height: 1.2 !important;
-  }
-  h2 {
-    font-size: 1.65rem !important;
-  }
-
-  /* 3. Fix stretched word gaps and squeezed card columns */
-  p {
-    text-align: left !important;
-  }
-
-  /* Make cards use the full mobile width comfortably */
-  .card, .container, section {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-  }
-}
