@@ -189,12 +189,13 @@
       font-size: 1.10rem; 
       margin-bottom: 8px;
     }
-
-    .info-item-value {
+.info-item-value {
       font-size: 1.10rem; 
       font-weight: 400;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
-
+    
     .bottom-social-icons {
       display: flex;
       justify-content: center;
@@ -220,8 +221,12 @@
         width: 100%;
       }
       .bottom-info-card {
-        grid-template-columns: 1fr; 
+        grid-template-columns: minmax(0, 1fr); 
         gap: 25px;
+        padding: 25px 20px;
+      }
+      .info-item-value {
+        font-size: 0.95rem;
       }
     }
   </style>
