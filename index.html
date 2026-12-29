@@ -416,6 +416,29 @@ aspect-ratio: 3 / 4;
         white-space: nowrap; /* Forces "About Us" to stay on a single line */
       }
     }
+    .classics-link {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  text-decoration-color: currentColor;
+  transition: opacity 0.2s ease, text-underline-offset 0.2s ease, transform 0.2s ease;
+}
+
+.classics-link:hover,
+.classics-link:focus-visible {
+  opacity: 0.78;
+  text-underline-offset: 9px;
+  text-decoration-thickness: 2.5px;
+  outline: none;
+}
+
+.classics-link:focus-visible {
+  box-shadow: 0 4px 0 -1px currentColor;
+  border-radius: 2px;
+}
   </style>
 </head>
 <body>
@@ -516,7 +539,7 @@ aspect-ratio: 3 / 4;
             <h3>LOVE &amp;<br>ROMANCE</h3>
           </a>
         </div>
-       <a href="bratinela-books.html" class="classics-btn">Explore Bratinela Books</a>
+      <h2 class="classics-heading"><a href="bratinela-books.html" class="classics-link">Explore Bratinela Books</a></h2>
         <hr class="section-divider">
       </div>
     </section>
